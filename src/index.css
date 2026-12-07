@@ -101,3 +101,46 @@ a {
   margin-top: 0;
   font-size: 1.125rem;
 }
+
+.obrazec {
+  display: grid;
+  gap: 1rem;
+  max-width: 32rem;
+}
+
+.polje-obrazca {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.polje-obrazca input,
+.polje-obrazca select {
+  width: 100%;
+  min-width: 0;
+  padding: 0.6rem;
+  border: 1px solid #718a7a;
+  border-radius: 0.35rem;
+  font: inherit;
+}
+
+.obrazec button {
+  justify-self: start;
+  padding: 0.6rem 1rem;
+  border: 0;
+  border-radius: 0.35rem;
+  background: #174e34;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+.obrazec p {
+  margin: 0;
+}
+
+.napaka-obrazca {
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.35rem;
+  background: #ffe8e5;
+  color: #861e1e;
+}
