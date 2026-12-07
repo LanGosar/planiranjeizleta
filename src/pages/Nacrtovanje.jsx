@@ -1,10 +1,11 @@
 import { useState } from 'react'
+import VzorcniNacrt from '../components/VzorcniNacrt.jsx'
 import PoljeObrazca from '../components/PoljeObrazca.jsx'
 import { destinacije, kategorije } from '../data/destinacije.js'
 
 export default function Nacrtovanje() {
   const [napaka, nastaviNapako] = useState('')
-  const [sporocilo, nastaviSporocilo] = useState('')
+  const [izlet, nastaviIzlet] = useState(null)
 
   function oddajObrazec(dogodek) {
     dogodek.preventDefault()
@@ -13,12 +14,19 @@ export default function Nacrtovanje() {
 
     if (izhodisce === '') {
       nastaviNapako('Vnesi kraj odhoda.')
-      nastaviSporocilo('')
+      nastaviIzlet(null)
       return
     }
 
     nastaviNapako('')
-    nastaviSporocilo('Podatki za izlet so pripravljeni.')
+    const destinacija = destinacije.find((zapis) => zapis.id === podatki.get('cilj'))
+
+    nastaviIzlet({
+      dejavnost: podatki.get('dejavnost'),
+      datum: podatki.get('datum'),
+      izhodisce,
+      destinacija,
+    })
   }
 
   return (
@@ -61,8 +69,8 @@ export default function Nacrtovanje() {
 
         <button type="submit">Pripravi načrt</button>
         {napaka && <p className="napaka-obrazca" id="izlet-napaka" role="alert">{napaka}</p>}
-        {sporocilo && <p role="status">{sporocilo}</p>}
       </form>
+      {izlet && <VzorcniNacrt izlet={izlet} />}
     </section>
   )
 }

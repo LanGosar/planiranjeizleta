@@ -144,3 +144,18 @@ a {
   background: #ffe8e5;
   color: #861e1e;
 }
+
+.vzorcni-nacrt {
+  margin-top: 2rem;
+}
+
+.odsek-nacrta {
+  padding: 1rem;
+  border: 1px solid #c9d9cf;
+  border-radius: 0.5rem;
+  background: white;
+}
+
+.odsek-nacrta h3 {
+  margin-top: 0;
+}
