@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import Gumb from '../components/Gumb.jsx'
+import SporociloObrazca from '../components/SporociloObrazca.jsx'
 import VzorcniNacrt from '../components/VzorcniNacrt.jsx'
 import PoljeObrazca from '../components/PoljeObrazca.jsx'
 import { destinacije, kategorije } from '../data/destinacije.js'
@@ -67,8 +69,8 @@ export default function Nacrtovanje() {
           </select>
         </PoljeObrazca>
 
-        <button type="submit">Pripravi načrt</button>
-        {napaka && <p className="napaka-obrazca" id="izlet-napaka" role="alert">{napaka}</p>}
+        <Gumb>Pripravi načrt</Gumb>
+        <SporociloObrazca napaka={napaka} idNapake="izlet-napaka" />
       </form>
       {izlet && <VzorcniNacrt izlet={izlet} />}
     </section>

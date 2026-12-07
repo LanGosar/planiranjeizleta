@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import Gumb from './Gumb.jsx'
+import SporociloObrazca from './SporociloObrazca.jsx'
 import PoljeObrazca from './PoljeObrazca.jsx'
 
 export default function ObrazecRacuna({ registracija = false }) {
@@ -54,9 +56,8 @@ export default function ObrazecRacuna({ registracija = false }) {
           />
         </PoljeObrazca>
       )}
-      <button type="submit">{registracija ? 'Registriraj se' : 'Prijavi se'}</button>
-      {napaka && <p className="napaka-obrazca" id="racun-napaka" role="alert">{napaka}</p>}
-      {sporocilo && <p role="status">{sporocilo}</p>}
+      <Gumb>{registracija ? 'Registriraj se' : 'Prijavi se'}</Gumb>
+      <SporociloObrazca napaka={napaka} sporocilo={sporocilo} idNapake="racun-napaka" />
     </form>
   )
 }

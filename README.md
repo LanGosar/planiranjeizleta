@@ -1,34 +1,31 @@
 # Planiranje izleta
 
-Planiranje izleta je spletna aplikacija za načrtovanje športnih izletov. Uporabnik izbere dejavnost, datum, izhodišče in cilj ter dobi predlog izleta.
+Planiranje izleta je React aplikacija za načrtovanje športnih izletov. Namenjena je ljudem, ki načrtujejo smučanje, surfanje ali gorsko kolesarjenje.
 
-## Komu je namenjena
+## Kaj lahko preizkusiš
 
-Ljudem, ki načrtujejo smučanje, surfanje, gorsko kolesarjenje ali druge dejavnosti na prostem.
+- Preglej deset testnih destinacij. Poišči jih po nazivu in filtriraj po dejavnosti.
+- Odpri podrobnosti posamezne destinacije.
+- Izberi dejavnost, datum, kraj odhoda in destinacijo. Obrazec prikaže vzorčni načrt z oceno primernosti v katalogu, časom poti, vremenom, prenočiščem ter stroški goriva, nastanitve in opreme.
+- Preizkusi obrazca za prijavo in registracijo. Za registracijo morata biti vneseni gesli enaki.
 
-## Načrtovane funkcionalnosti
+Podatki o poti, vremenu, prenočišču in stroških so testni. Obrazci delujejo v brskalniku brez shranjevanja podatkov. Za poznejšo fazo sta načrtovani povezava z bazo in priprava predlogov z AI.
 
-- Izbira dejavnosti, datuma, izhodišča in destinacije.
-- Pregled destinacij in njihovih podrobnosti.
-- Ocena primernosti destinacije za dejavnost.
-- Prikaz časa poti, vremena, prenočišč in ocene stroškov goriva, nastanitve ter opreme.
-- Obrazca za prijavo in registracijo.
+## Strani
 
-Prva različica uporabniškega vmesnika bo uporabljala testne podatke. Povezava z AI je načrtovana za poznejšo fazo.
-
-## Načrtovane strani
-
-- Domov
-- Seznam destinacij
-- Podrobnosti destinacije
-- Načrtovanje izleta
-- Prijava
-- Registracija
-- Stran 404
+| Stran | Pot |
+| --- | --- |
+| Domov | `/` |
+| Destinacije | `/destinacije` |
+| Podrobnosti destinacije | `/destinacije/:id`, na primer `/destinacije/rogla` |
+| Načrtovanje izleta | `/nacrtovanje` |
+| Prijava | `/prijava` |
+| Registracija | `/registracija` |
+| Stran 404 | Neobstoječa pot, na primer `/neznano` |
 
 ## Namestitev in zagon
 
-V mapi projekta zaženi:
+Potrebuješ Node.js 24 LTS z npm. Kloniraj repozitorij in v mapi projekta zaženi:
 
 ```sh
 npm install
@@ -36,3 +33,19 @@ npm run dev
 ```
 
 Odpri lokalni naslov, ki ga izpiše terminal.
+
+```sh
+npm run lint
+npm run build
+npm run preview
+```
+
+Ukazi po vrsti pregledajo kodo, pripravijo produkcijsko gradnjo v mapi `dist` in zaženejo njen lokalni predogled.
+
+## Struktura projekta
+
+- `src/components` vsebuje komponente za navigacijo, kartice, obrazce in prikaz načrta.
+- `src/pages` vsebuje posamezne strani.
+- `src/layouts` vsebuje skupno glavo, nogo in prostor za vsebino strani.
+- `src/data` vsebuje testne destinacije in vzorčne podatke za načrt.
+- `src/assets` vsebuje ikono aplikacije.
