@@ -62,3 +62,42 @@ a {
   margin: 2rem auto;
   flex: 1;
 }
+
+.filtri-destinacij,
+.mreza-destinacij {
+  display: grid;
+  gap: 1rem;
+}
+
+.filtri-destinacij {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  margin-bottom: 1.5rem;
+}
+
+.filtri-destinacij label {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.filtri-destinacij input,
+.filtri-destinacij select {
+  width: 100%;
+  padding: 0.5rem;
+  font: inherit;
+}
+
+.mreza-destinacij {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+}
+
+.kartica-destinacije {
+  padding: 1rem;
+  border: 1px solid #c9d9cf;
+  border-radius: 0.5rem;
+  background: white;
+}
+
+.kartica-destinacije h2 {
+  margin-top: 0;
+  font-size: 1.125rem;
+}
