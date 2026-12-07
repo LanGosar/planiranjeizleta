@@ -6,6 +6,8 @@ export default function Navigacija() {
       <NavLink to="/" end>Domov</NavLink>
       <NavLink to="/destinacije">Destinacije</NavLink>
       <NavLink to="/nacrtovanje">Načrtovanje</NavLink>
+      <NavLink to="/prijava">Prijava</NavLink>
+      <NavLink to="/registracija">Registracija</NavLink>
     </nav>
   )
 }
