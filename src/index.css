@@ -203,6 +203,7 @@ a:hover {
 
 .vzorcni-nacrt {
   margin-top: var(--razmik-velik);
+  overflow-wrap: anywhere;
 }
 
 @media (min-width: 48rem) {

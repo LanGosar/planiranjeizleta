@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Gumb from '../components/Gumb.jsx'
 import SporociloObrazca from '../components/SporociloObrazca.jsx'
 import VzorcniNacrt from '../components/VzorcniNacrt.jsx'
@@ -9,6 +9,14 @@ export default function Nacrtovanje() {
   const [napaka, nastaviNapako] = useState('')
   const [izlet, nastaviIzlet] = useState(null)
 
+  const naslovNacrta = useRef(null)
+
+  useEffect(() => {
+    if (izlet) {
+      naslovNacrta.current.focus()
+    }
+  }, [izlet])
+
   function oddajObrazec(dogodek) {
     dogodek.preventDefault()
     const podatki = new FormData(dogodek.currentTarget)
@@ -17,6 +25,7 @@ export default function Nacrtovanje() {
     if (izhodisce === '') {
       nastaviNapako('Vnesi kraj odhoda.')
       nastaviIzlet(null)
+      dogodek.currentTarget.elements.namedItem('izhodisce').focus()
       return
     }
 
@@ -54,6 +63,7 @@ export default function Nacrtovanje() {
             name="izhodisce"
             type="text"
             placeholder="Na primer Velenje"
+            onChange={() => nastaviNapako('')}
             aria-invalid={napaka ? true : undefined}
             aria-describedby={napaka ? 'izlet-napaka' : undefined}
             required
@@ -72,7 +82,7 @@ export default function Nacrtovanje() {
         <Gumb>Pripravi načrt</Gumb>
         <SporociloObrazca napaka={napaka} idNapake="izlet-napaka" />
       </form>
-      {izlet && <VzorcniNacrt izlet={izlet} />}
+      {izlet && <VzorcniNacrt izlet={izlet} naslovRef={naslovNacrta} />}
     </section>
   )
 }

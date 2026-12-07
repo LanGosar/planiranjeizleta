@@ -7,6 +7,11 @@ export default function ObrazecRacuna({ registracija = false }) {
   const [napaka, nastaviNapako] = useState('')
   const [sporocilo, nastaviSporocilo] = useState('')
 
+  function pocistiSporocilo() {
+    nastaviNapako('')
+    nastaviSporocilo('')
+  }
+
   function oddajObrazec(dogodek) {
     dogodek.preventDefault()
     const obrazec = dogodek.currentTarget
@@ -25,10 +30,10 @@ export default function ObrazecRacuna({ registracija = false }) {
   }
 
   return (
-    <form className="obrazec" onSubmit={oddajObrazec}>
+    <form className="obrazec" onSubmit={oddajObrazec} onChange={pocistiSporocilo}>
       {registracija && (
         <PoljeObrazca oznaka="Ime" htmlFor="racun-ime">
-          <input id="racun-ime" name="ime" autoComplete="name" required />
+          <input id="racun-ime" name="ime" autoComplete="name" pattern=".*\S.*" required />
         </PoljeObrazca>
       )}
       <PoljeObrazca oznaka="E-pošta" htmlFor="racun-posta">

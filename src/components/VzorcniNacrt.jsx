@@ -1,7 +1,7 @@
 import OdsekNacrta from './OdsekNacrta.jsx'
 import { vzorcnaDejavnost, vzorcnaPot } from '../data/vzorcniNacrt.js'
 
-export default function VzorcniNacrt({ izlet }) {
+export default function VzorcniNacrt({ izlet, naslovRef }) {
   const { dejavnost, datum, izhodisce, destinacija } = izlet
   const pot = vzorcnaPot[destinacija.drzava]
   const primer = vzorcnaDejavnost[destinacija.kategorija]
@@ -11,7 +11,7 @@ export default function VzorcniNacrt({ izlet }) {
 
   return (
     <section className="vzorcni-nacrt" aria-labelledby="naslov-nacrta">
-      <h2 id="naslov-nacrta">Vzorčni načrt izleta</h2>
+      <h2 id="naslov-nacrta" ref={naslovRef} tabIndex={-1}>Vzorčni načrt izleta</h2>
       <p>Čas poti, vreme, prenočišče in cene so testni podatki.</p>
       <p>{izhodisce} → {destinacija.naziv} · {dan}. {mesec}. {leto}</p>
 
