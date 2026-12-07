@@ -1,8 +1,17 @@
+import { Route, Routes } from 'react-router'
+import Layout from './layouts/Layout.jsx'
+import Domov from './pages/Domov.jsx'
+import Destinacije from './pages/Destinacije.jsx'
+import Nacrtovanje from './pages/Nacrtovanje.jsx'
+
 export default function App() {
   return (
-    <main>
-      <h1>Planiranje izleta</h1>
-      <p>Načrtuj izlet za svojo najljubšo dejavnost na prostem.</p>
-    </main>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={<Domov />} />
+        <Route path="destinacije" element={<Destinacije />} />
+        <Route path="nacrtovanje" element={<Nacrtovanje />} />
+      </Route>
+    </Routes>
   )
 }
